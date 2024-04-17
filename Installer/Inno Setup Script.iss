@@ -1,11 +1,11 @@
 #define MyAppPublisher "Dark Sky Geek"
 #define MyAppName "Virtual Focuser ASCOM Driver"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.0"
 #define MyAppURL "https://github.com/jlecomte/ascom-virtual-focuser"
 
 [Setup]
 AppId={{982BBBC6-2D90-4BA6-BA0D-4DDBA9ED676B}
-AppName={#MyAppPublisher}’s {#MyAppName}
+AppName={#MyAppPublisher}'s {#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}

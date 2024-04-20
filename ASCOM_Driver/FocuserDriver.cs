@@ -124,14 +124,14 @@ namespace ASCOM.DarkSkyGeek
 
             connectedState = false;
 
-            ThreadStart threadDelegate = new ThreadStart(readCurrentTemperature);
+            ThreadStart threadDelegate = new ThreadStart(ReadCurrentTemperature);
             Thread readTemperatureThread = new Thread(threadDelegate);
             readTemperatureThread.Start();
 
             tl.LogMessage("VirtualFocuser", "Completed initialization");
         }
 
-        private void readCurrentTemperature()
+        private void ReadCurrentTemperature()
         {
             bool initialized = false;
 
@@ -159,20 +159,20 @@ namespace ASCOM.DarkSkyGeek
                                 {
                                     temperatureReading.Temperature = observingConditionsDevice.Temperature;
                                 }
-                                catch (ASCOM.PropertyNotImplementedException)
+                                catch (PropertyNotImplementedException)
                                 {
                                     observingConditionsDeviceHasTemperatureSupport = false;
                                 }
                             }
 
-                            // Fall back to the focuser...
-                            if (focuser != null)
+                            // Fall back to the focuser if needed...
+                            if (observingConditionsDevice == null || !observingConditionsDeviceHasTemperatureSupport)
                             {
                                 try
                                 {
                                     temperatureReading.Temperature = focuser.Temperature;
                                 }
-                                catch (ASCOM.PropertyNotImplementedException)
+                                catch (PropertyNotImplementedException)
                                 {
                                     focuserHasTemperatureSupport = false;
                                 }

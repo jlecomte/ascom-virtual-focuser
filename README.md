@@ -42,6 +42,8 @@ Not that many people own an ASCOM-compatible weather station. However, a lot of 
 
 Note that the temperature readings from that separate device will also be averaged out over a 120 second rolling window, and outliar values will be excluded, as explained above.
 
+**IMPORTANT:** If you own one of the PowerBox models from Pegasus Astro, you may run into an issue where the driver is unable to connect to the PowerBox. I have myself run into this issue. Until I can find a more permanent and user-friendly fix, make sure you start the Unity Platform app. Then, in NINA, in the Equipment -> Weather tab, connect to the PowerBox. Once that has been successfully connected, you can go ahead and try to connect to the virtual focuser ASCOM driver.
+
 ## Screenshots
 
 Here is the driver settings dialog, where you can select the focuser you want to control, and set other options depending on your exact situation:

@@ -307,12 +307,16 @@ namespace ASCOM.DarkSkyGeek
 
                     lock (_temperaturesLockObject)
                     {
+                        var focuserConnected = false;
+
                         try
                         {
                             focuser = new ASCOM.DriverAccess.Focuser(focuserId)
                             {
                                 Connected = true
                             };
+
+                            focuserConnected = true;
 
                             if (temperatureSource == TemperatureSource.OBSERVING_CONDITIONS_DEVICE)
                             {
@@ -324,7 +328,7 @@ namespace ASCOM.DarkSkyGeek
 
                             connectedState = true;
                         }
-                        catch (Exception)
+                        catch (Exception e)
                         {
                             if (focuser != null)
                             {
@@ -340,7 +344,11 @@ namespace ASCOM.DarkSkyGeek
                                 observingConditionsDevice = null;
                             }
 
-                            throw new ASCOM.DriverException("Cannot connect to " + focuserId);
+                            var message = focuserConnected
+                                ? "Cannot connect to selected observing conditions device!"
+                                : "Connect connect to selected focuser!";
+
+                            throw new ASCOM.DriverException(message, e);
                         }
                     }
                 }

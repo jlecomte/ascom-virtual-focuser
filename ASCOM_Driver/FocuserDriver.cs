@@ -125,7 +125,11 @@ namespace ASCOM.DarkSkyGeek
             connectedState = false;
 
             ThreadStart threadDelegate = new ThreadStart(ReadCurrentTemperature);
-            Thread readTemperatureThread = new Thread(threadDelegate);
+            Thread readTemperatureThread = new Thread(threadDelegate)
+            {
+                // Do not keep the host process (e.g. N.I.N.A.) alive after it has been closed.
+                IsBackground = true
+            };
             readTemperatureThread.Start();
 
             tl.LogMessage("VirtualFocuser", "Completed initialization");
@@ -571,6 +575,13 @@ namespace ASCOM.DarkSkyGeek
 
                 lock (_temperaturesLockObject)
                 {
+                    // Enumerable.Average() throws on an empty sequence, which happens
+                    // until the first valid temperature reading has been collected.
+                    if (temperatures.Count == 0)
+                    {
+                        return 0;
+                    }
+
                     return temperatures.Select(x => x.Temperature).Average();
                 }
             }
